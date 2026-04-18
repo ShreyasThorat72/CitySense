@@ -8,7 +8,7 @@ import { User } from '../types';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL;
 
 // Fix marker icon
 const DefaultIcon = L.icon({
@@ -130,7 +130,7 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ user, onPageChange }) 
   return (
     <div className="w-full min-h-screen pt-32 pb-16" style={{ backgroundColor: '#090a15' }}>
       <div className="container mx-auto px-6 max-w-6xl">
-        
+
         {/* HEADER */}
         <div className="text-center mb-16">
           <h1 className="font-head text-4xl md:text-6xl font-bold text-white mb-4">
@@ -151,32 +151,32 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ user, onPageChange }) 
               <label className="block text-xs text-white/50 tracking-widest font-bold mb-3 uppercase">
                 Issue Photo *
               </label>
-              
-              <input 
-                type="file" 
-                accept="image/*" 
-                className="hidden" 
+
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
                 ref={fileInputRef}
-                onChange={handleImageChange} 
+                onChange={handleImageChange}
               />
-              
-              <div 
+
+              <div
                 onClick={() => fileInputRef.current?.click()}
                 className="relative w-full h-48 border border-dashed border-white/20 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-white/40 transition-colors bg-transparent overflow-hidden"
               >
                 {image ? (
-                   <>
-                     <img src={image} alt="Preview" className="absolute inset-0 w-full h-full object-cover" />
-                     <div className="absolute inset-0 bg-black/50 opacity-0 hover:opacity-100 flex items-center justify-center transition-opacity">
-                        <p className="text-white font-bold text-sm">Click to change photo</p>
-                     </div>
-                   </>
+                  <>
+                    <img src={image} alt="Preview" className="absolute inset-0 w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-black/50 opacity-0 hover:opacity-100 flex items-center justify-center transition-opacity">
+                      <p className="text-white font-bold text-sm">Click to change photo</p>
+                    </div>
+                  </>
                 ) : (
-                   <>
-                     <Camera className="text-white mb-4" size={32} />
-                     <p className="text-white text-sm font-medium">Click to upload photo</p>
-                     <p className="text-white/40 text-xs mt-2 font-medium">JPG, PNG, WEBP up to 10MB</p>
-                   </>
+                  <>
+                    <Camera className="text-white mb-4" size={32} />
+                    <p className="text-white text-sm font-medium">Click to upload photo</p>
+                    <p className="text-white/40 text-xs mt-2 font-medium">JPG, PNG, WEBP up to 10MB</p>
+                  </>
                 )}
               </div>
             </div>
@@ -201,9 +201,9 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ user, onPageChange }) 
                 Category *
               </label>
               <div className="relative">
-                <select 
+                <select
                   className="w-full bg-transparent border border-white/10 rounded-xl px-4 py-4 text-white appearance-none cursor-pointer focus:outline-none focus:border-white/30 transition-colors bg-[#090a15]"
-                  value={category} 
+                  value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   style={{ color: category ? 'white' : 'white' }}
                 >
@@ -216,7 +216,7 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ user, onPageChange }) 
                 </select>
                 {/* Custom arrow for select */}
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/50">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                 </div>
               </div>
             </div>
@@ -238,11 +238,11 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ user, onPageChange }) 
 
           {/* RIGHT COLUMN: MAP & SUBMIT */}
           <div className="flex flex-col">
-            
+
             <label className="block text-xs text-white/50 tracking-widest font-bold mb-3 uppercase">
               Pin Location On Map *
             </label>
-            
+
             <div className="flex-1 min-h-[350px] w-full border border-white/10 rounded-2xl overflow-hidden mb-6 relative z-10 shadow-lg">
               <MapContainer center={[19.106, 72.877]} zoom={11} style={{ height: "100%", width: "100%", zIndex: 10 }}>
                 <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />

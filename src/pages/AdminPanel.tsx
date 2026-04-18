@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 import { CATEGORIES } from '../constants';
 import { format } from 'date-fns';
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export const AdminPanel = () => {
 
@@ -15,7 +15,7 @@ export const AdminPanel = () => {
   const [search, setSearch] = useState('');
   const [filteredIssues, setFilteredIssues] = useState<any[]>([]);
   const [zoomImage, setZoomImage] = useState<string | null>(null);
-  
+
   // Resolve Modal State
   const [resolveModalIssueId, setResolveModalIssueId] = useState<string | null>(null);
   const [adminMessage, setAdminMessage] = useState("");
@@ -88,27 +88,27 @@ export const AdminPanel = () => {
     if (!resolveModalIssueId) return;
 
     try {
-       setIsResolving(true);
-       const payload = {
-         status: 'resolved',
-         workDoneImage,
-         adminMessage,
-         resolvedAt: new Date()
-       };
+      setIsResolving(true);
+      const payload = {
+        status: 'resolved',
+        workDoneImage,
+        adminMessage,
+        resolvedAt: new Date()
+      };
 
-       await axios.put(`${API_URL}/api/issues/${resolveModalIssueId}`, payload);
-       
-       setIssues(prev => prev.map(i => i._id === resolveModalIssueId ? { ...i, ...payload } : i));
-       
-       // close modal
-       setResolveModalIssueId(null);
-       setAdminMessage("");
-       setWorkDoneImage(null);
+      await axios.put(`${API_URL}/api/issues/${resolveModalIssueId}`, payload);
+
+      setIssues(prev => prev.map(i => i._id === resolveModalIssueId ? { ...i, ...payload } : i));
+
+      // close modal
+      setResolveModalIssueId(null);
+      setAdminMessage("");
+      setWorkDoneImage(null);
 
     } catch (err) {
-       console.error(err);
+      console.error(err);
     } finally {
-       setIsResolving(false);
+      setIsResolving(false);
     }
   };
 
@@ -170,7 +170,7 @@ export const AdminPanel = () => {
           />
         </div>
 
-        <select 
+        <select
           onChange={(e) => setFilterCat(e.target.value)}
           className="bg-bg border border-white/10 rounded-xl py-3 px-4 focus:border-primary/50 focus:outline-none transition-colors appearance-none"
         >
@@ -180,7 +180,7 @@ export const AdminPanel = () => {
           ))}
         </select>
 
-        <select 
+        <select
           onChange={(e) => setFilterStatus(e.target.value)}
           className="bg-bg border border-white/10 rounded-xl py-3 px-4 focus:border-primary/50 focus:outline-none transition-colors appearance-none"
         >
@@ -209,9 +209,9 @@ export const AdminPanel = () => {
 
           <tbody className="divide-y divide-white/5">
             {filteredIssues.length === 0 ? (
-               <tr>
-                 <td colSpan={8} className="py-12 text-center text-muted">No issues found matching your filters.</td>
-               </tr>
+              <tr>
+                <td colSpan={8} className="py-12 text-center text-muted">No issues found matching your filters.</td>
+              </tr>
             ) : filteredIssues.map(issue => (
               <tr key={issue._id} className="hover:bg-bg/50 transition-colors text-center">
                 <td className="py-4 px-6 text-sm font-mono text-white/50">{issue._id.slice(-6).toUpperCase()}</td>
@@ -219,21 +219,21 @@ export const AdminPanel = () => {
                 {/* CLICK TO ZOOM IMAGE (Instead of Hover) */}
                 <td className="py-4 px-6 flex justify-center items-center">
                   {issue.image ? (
-                     <div 
-                       className="relative group w-16 h-16 cursor-crosshair" 
-                       onClick={() => setZoomImage(issue.image)}
-                     >
-                       <img 
-                          src={issue.image} 
-                          alt="Issue" 
-                          className="w-full h-full object-cover rounded-lg border border-white/10 shadow-lg hover:opacity-75 transition-opacity duration-300" 
-                       />
-                     </div>
+                    <div
+                      className="relative group w-16 h-16 cursor-crosshair"
+                      onClick={() => setZoomImage(issue.image)}
+                    >
+                      <img
+                        src={issue.image}
+                        alt="Issue"
+                        className="w-full h-full object-cover rounded-lg border border-white/10 shadow-lg hover:opacity-75 transition-opacity duration-300"
+                      />
+                    </div>
                   ) : (
-                     <div className="w-16 h-16 bg-bg flex flex-col items-center justify-center rounded-lg border border-white/5 text-white/20">
-                       <ImageIcon size={20} />
-                       <span className="text-[9px] mt-1">N/A</span>
-                     </div>
+                    <div className="w-16 h-16 bg-bg flex flex-col items-center justify-center rounded-lg border border-white/5 text-white/20">
+                      <ImageIcon size={20} />
+                      <span className="text-[9px] mt-1">N/A</span>
+                    </div>
                   )}
                 </td>
 
@@ -253,12 +253,12 @@ export const AdminPanel = () => {
                   <div className="flex flex-col items-center gap-2">
                     <select
                       value={issue.status}
-                      disabled={issue.status === 'resolved'} 
+                      disabled={issue.status === 'resolved'}
                       onChange={(e) => updateStatus(issue._id, e.target.value)}
                       className={`bg-bg border border-white/10 rounded-lg py-2 px-3 text-xs font-bold appearance-none cursor-pointer focus:outline-none transition-colors w-full
-                        ${issue.status === 'resolved' ? 'text-green-400 border-green-500/30 cursor-not-allowed opacity-80' : 
-                          issue.status === 'in progress' ? 'text-blue-400 border-blue-500/30' : 
-                          'text-yellow-400 border-yellow-500/30'}
+                        ${issue.status === 'resolved' ? 'text-green-400 border-green-500/30 cursor-not-allowed opacity-80' :
+                          issue.status === 'in progress' ? 'text-blue-400 border-blue-500/30' :
+                            'text-yellow-400 border-yellow-500/30'}
                       `}
                     >
                       <option value="pending">Pending</option>
@@ -267,19 +267,19 @@ export const AdminPanel = () => {
                     </select>
 
                     {issue.status !== 'resolved' ? (
-                       <button 
-                         onClick={() => setResolveModalIssueId(issue._id)}
-                         className="text-[10px] uppercase font-bold tracking-widest px-3 py-1.5 w-full bg-primary/10 text-primary hover:bg-primary/20 rounded-md border border-primary/30 transition-colors whitespace-nowrap shadow-md"
-                       >
-                         Complete & Resolve
-                       </button>
+                      <button
+                        onClick={() => setResolveModalIssueId(issue._id)}
+                        className="text-[10px] uppercase font-bold tracking-widest px-3 py-1.5 w-full bg-primary/10 text-primary hover:bg-primary/20 rounded-md border border-primary/30 transition-colors whitespace-nowrap shadow-md"
+                      >
+                        Complete & Resolve
+                      </button>
                     ) : (
-                       <button 
-                         className="cursor-pointer border border-green-500/30 w-full rounded px-2 py-1.5 text-[10px] uppercase tracking-wider font-bold text-green-400 bg-green-500/10 hover:bg-green-500/20 text-center shadow-md flex items-center justify-center gap-1"
-                         onClick={() => issue.workDoneImage && setZoomImage(issue.workDoneImage)}
-                       >
-                         <CheckCircle2 size={12} /> View Proof
-                       </button>
+                      <button
+                        className="cursor-pointer border border-green-500/30 w-full rounded px-2 py-1.5 text-[10px] uppercase tracking-wider font-bold text-green-400 bg-green-500/10 hover:bg-green-500/20 text-center shadow-md flex items-center justify-center gap-1"
+                        onClick={() => issue.workDoneImage && setZoomImage(issue.workDoneImage)}
+                      >
+                        <CheckCircle2 size={12} /> View Proof
+                      </button>
                     )}
                   </div>
                 </td>
@@ -302,85 +302,85 @@ export const AdminPanel = () => {
       {/* RESOLVE MODAL */}
       {resolveModalIssueId && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-           <motion.div 
-             initial={{ scale: 0.9, opacity: 0 }}
-             animate={{ scale: 1, opacity: 1 }}
-             className="bg-surface border border-white/10 rounded-3xl p-8 max-w-lg w-full shadow-2xl relative"
-           >
-             <button 
-               onClick={() => { setResolveModalIssueId(null); setAdminMessage(""); setWorkDoneImage(null); }}
-               className="absolute top-6 right-6 text-muted hover:text-white"
-             >
-               <X size={24} />
-             </button>
-             
-             <h2 className="font-head text-3xl font-bold mb-2">Complete Resolution</h2>
-             <p className="text-muted text-sm mb-6">Attach a photo of the completed work and write a message to the citizen.</p>
-             
-             {/* Text Area */}
-             <label className="block text-xs uppercase tracking-widest text-white/50 font-bold mb-2">Message to Citizen *</label>
-             <textarea 
-               className="w-full bg-bg border border-white/10 rounded-xl p-4 text-white placeholder-white/30 focus:border-primary/50 focus:outline-none mb-6 h-32 resize-none"
-               placeholder="Write what actions were taken..."
-               value={adminMessage}
-               onChange={(e) => setAdminMessage(e.target.value)}
-             />
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="bg-surface border border-white/10 rounded-3xl p-8 max-w-lg w-full shadow-2xl relative"
+          >
+            <button
+              onClick={() => { setResolveModalIssueId(null); setAdminMessage(""); setWorkDoneImage(null); }}
+              className="absolute top-6 right-6 text-muted hover:text-white"
+            >
+              <X size={24} />
+            </button>
 
-             {/* Photo Upload */}
-             <label className="block text-xs uppercase tracking-widest text-white/50 font-bold mb-2">Completion Photo (Optional)</label>
-             <div 
-               onClick={() => modalFileInputRef.current?.click()}
-               className="relative w-full h-40 border border-dashed border-white/20 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-white/40 transition-colors bg-bg overflow-hidden mb-6"
-             >
-                <input 
-                  type="file" 
-                  accept="image/*" 
-                  className="hidden" 
-                  ref={modalFileInputRef}
-                  onChange={handleModalImageChange} 
-                />
-                {workDoneImage ? (
-                  <img src={workDoneImage} className="w-full h-full object-cover" alt="Work Done" />
-                ) : (
-                  <>
-                    <ImagePlus className="text-white/50 mb-2" size={32} />
-                    <p className="text-sm font-bold text-white/70">Click to upload photo</p>
-                  </>
-                )}
-             </div>
+            <h2 className="font-head text-3xl font-bold mb-2">Complete Resolution</h2>
+            <p className="text-muted text-sm mb-6">Attach a photo of the completed work and write a message to the citizen.</p>
 
-             <button 
-               onClick={submitResolution}
-               disabled={isResolving || !adminMessage}
-               className="btn bg-green-500 hover:bg-green-600 text-white w-full py-4 rounded-xl font-bold text-lg flex justify-center items-center gap-2 shadow-lg shadow-green-500/20 disabled:opacity-50"
-             >
-               {isResolving ? "Submitting..." : <><Send size={20} /> Submit & Resolve</>}
-             </button>
+            {/* Text Area */}
+            <label className="block text-xs uppercase tracking-widest text-white/50 font-bold mb-2">Message to Citizen *</label>
+            <textarea
+              className="w-full bg-bg border border-white/10 rounded-xl p-4 text-white placeholder-white/30 focus:border-primary/50 focus:outline-none mb-6 h-32 resize-none"
+              placeholder="Write what actions were taken..."
+              value={adminMessage}
+              onChange={(e) => setAdminMessage(e.target.value)}
+            />
 
-           </motion.div>
+            {/* Photo Upload */}
+            <label className="block text-xs uppercase tracking-widest text-white/50 font-bold mb-2">Completion Photo (Optional)</label>
+            <div
+              onClick={() => modalFileInputRef.current?.click()}
+              className="relative w-full h-40 border border-dashed border-white/20 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-white/40 transition-colors bg-bg overflow-hidden mb-6"
+            >
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                ref={modalFileInputRef}
+                onChange={handleModalImageChange}
+              />
+              {workDoneImage ? (
+                <img src={workDoneImage} className="w-full h-full object-cover" alt="Work Done" />
+              ) : (
+                <>
+                  <ImagePlus className="text-white/50 mb-2" size={32} />
+                  <p className="text-sm font-bold text-white/70">Click to upload photo</p>
+                </>
+              )}
+            </div>
+
+            <button
+              onClick={submitResolution}
+              disabled={isResolving || !adminMessage}
+              className="btn bg-green-500 hover:bg-green-600 text-white w-full py-4 rounded-xl font-bold text-lg flex justify-center items-center gap-2 shadow-lg shadow-green-500/20 disabled:opacity-50"
+            >
+              {isResolving ? "Submitting..." : <><Send size={20} /> Submit & Resolve</>}
+            </button>
+
+          </motion.div>
         </div>
       )}
 
       {/* FULL-SCREEN ZOOM MODAL */}
       {zoomImage && (
-        <div 
-          className="fixed inset-0 z-[300] flex items-center justify-center bg-black/90 backdrop-blur-md p-4" 
+        <div
+          className="fixed inset-0 z-[300] flex items-center justify-center bg-black/90 backdrop-blur-md p-4"
           onClick={() => setZoomImage(null)}
         >
-           <button 
-             onClick={() => setZoomImage(null)} 
-             className="absolute top-6 right-6 text-white bg-white/10 p-3 rounded-full hover:bg-red-500 hover:text-white transition-colors shadow-2xl z-[301]"
-           >
-              <X size={24} />
-           </button>
-           <motion.img 
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              src={zoomImage} 
-              alt="Zoomed" 
-              className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/10" 
-              onClick={(e) => e.stopPropagation()}
-           />
+          <button
+            onClick={() => setZoomImage(null)}
+            className="absolute top-6 right-6 text-white bg-white/10 p-3 rounded-full hover:bg-red-500 hover:text-white transition-colors shadow-2xl z-[301]"
+          >
+            <X size={24} />
+          </button>
+          <motion.img
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            src={zoomImage}
+            alt="Zoomed"
+            className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/10"
+            onClick={(e) => e.stopPropagation()}
+          />
         </div>
       )}
 
