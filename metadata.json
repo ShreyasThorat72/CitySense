@@ -1,0 +1,7 @@
+{
+  "name": "CivicConnect",
+  "description": "A citizen issue reporting platform to report, track, and resolve civic issues like potholes, garbage, and broken streetlights.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
